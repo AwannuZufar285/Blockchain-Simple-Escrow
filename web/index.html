@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Escrow Service</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simple Escrow Service</h1>
+            <p class="subtitle">Sistem Penitipan Uang Digital</p>
+        </header>
+
+        <div class="card">
+            <h2>Koneksi</h2>
+            <div class="form-group">
+                <label for="rpcUrl">RPC URL</label>
+                <input type="text" id="rpcUrl" value="http://127.0.0.1:8545" placeholder="http://127.0.0.1:8545">
+            </div>
+            <div class="form-group">
+                <label for="contractAddress">Alamat Contract</label>
+                <input type="text" id="contractAddress" placeholder="Masukkan alamat contract setelah deploy">
+            </div>
+            <button id="btnConnect" class="btn btn-primary">Connect Wallet</button>
+            <div id="walletInfo" class="info-box hidden"></div>
+        </div>
+
+        <div class="card">
+            <h2>Deposit Dana</h2>
+            <div class="form-group">
+                <label for="depositAmount">Jumlah ETH</label>
+                <input type="text" id="depositAmount" placeholder="Contoh: 0.1">
+            </div>
+            <button id="btnDeposit" class="btn btn-success" disabled>Deposit Dana</button>
+        </div>
+
+        <div class="card">
+            <h2>Konfirmasi Penerimaan Barang</h2>
+            <p class="desc">Setelah barang diterima, klik tombol ini untuk melepaskan dana kepada penjual.</p>
+            <button id="btnConfirm" class="btn btn-warning" disabled>Konfirmasi Terima Barang</button>
+        </div>
+
+        <div class="card">
+            <h2>Cek Saldo Escrow</h2>
+            <button id="btnCekSaldo" class="btn btn-info" disabled>Cek Saldo Escrow</button>
+        </div>
+
+        <div class="card result-card">
+            <h2>Hasil Transaksi</h2>
+            <div class="result-area">
+                <div class="result-row">
+                    <span class="result-label">Status</span>
+                    <span id="resultStatus" class="result-value">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Transaction Hash</span>
+                    <span id="resultTxHash" class="result-value break">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Contract Address</span>
+                    <span id="resultContract" class="result-value break">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Gas Used</span>
+                    <span id="resultGas" class="result-value">-</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Saldo Escrow</span>
+                    <span id="resultSaldo" class="result-value">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
